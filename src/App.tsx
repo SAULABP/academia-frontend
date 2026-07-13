@@ -2,7 +2,8 @@ import { Routes, Route } from "react-router-dom";
 import LoginPage from "@/pages/LoginPage";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AlumnosPage from "@/pages/AlumnosPage";
-
+import CobranzaPage from "@/pages/CobranzaPage";
+import TiendaPage from "@/pages/TiendaPage";
 function App() {
   return (
     <Routes>
@@ -21,6 +22,22 @@ function App() {
         element={
           <ProtectedRoute>
             <AlumnosPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cobranza"
+        element={
+          <ProtectedRoute>
+            <CobranzaPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tienda"
+        element={
+          <ProtectedRoute>
+            <TiendaPage />
           </ProtectedRoute>
         }
       />
