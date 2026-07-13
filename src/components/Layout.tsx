@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
+import { useConfiguracion } from "@/context/ConfiguracionContext";
 import {
   Users,
   Wallet,
@@ -20,6 +21,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
+  const { config } = useConfiguracion();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const handleLogout = () => {
     logout();
@@ -31,10 +34,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <aside className="w-64 bg-background border-r flex flex-col">
         <div className="p-6 border-b">
-          <h1 className="text-xl font-bold tracking-tight">Academia ERP</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+        <div className="p-6 border-b flex flex-col items-center gap-2">
+          {config?.logoUrl ? (
+            <img
+              src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+              alt="Logo"
+              className="h-16 w-16 object-contain"
+            />
+          ) : null}
+          <h1 className="text-lg font-bold tracking-tight text-center">
+            {config?.nombreClub || "Academia ERP"}
+          </h1>
+          <p className="text-xs text-muted-foreground">
             {usuario?.username} · {usuario?.rol}
           </p>
+        </div>
         </div>
 
         <nav className="flex-1 p-3 flex flex-col gap-1">

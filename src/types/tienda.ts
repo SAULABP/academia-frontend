@@ -44,3 +44,10 @@ export interface Venta {
   sedeNombre: string;
   detalles: DetalleVentaResponse[];
 }
+
+export interface ProductoRequest {
+  nombre: string;
+  categoria: CategoriaProducto;
+  precio: number;
+  stock: number;
+}

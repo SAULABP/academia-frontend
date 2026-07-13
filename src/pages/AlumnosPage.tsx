@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Pencil } from "lucide-react";
 import AlumnoFormDialog from "@/components/AlumnoFormDialog";
+import CredencialDialog from "@/components/CredencialDialog";
+import { CreditCard } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -23,6 +25,7 @@ export default function AlumnosPage() {
 
   const [modalAbierto, setModalAbierto] = useState(false);
   const [alumnoEditar, setAlumnoEditar] = useState<Alumno | null>(null);
+  const [alumnoCredencial, setAlumnoCredencial] = useState<Alumno | null>(null);
 
   useEffect(() => {
     cargarAlumnos();
@@ -137,6 +140,28 @@ export default function AlumnosPage() {
                         Editar
                       </Button>
                     </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex gap-1 justify-end">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => abrirEditar(alumno)}
+                          className="gap-1"
+                        >
+                          <Pencil size={14} />
+                          Editar
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setAlumnoCredencial(alumno)}
+                          className="gap-1"
+                        >
+                          <CreditCard size={14} />
+                          Carné
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
@@ -150,6 +175,10 @@ export default function AlumnosPage() {
         onCerrar={() => setModalAbierto(false)}
         onGuardado={cargarAlumnos}
         alumnoEditar={alumnoEditar}
+      />
+      <CredencialDialog
+        alumno={alumnoCredencial}
+        onCerrar={() => setAlumnoCredencial(null)}
       />
     </div>
   );
