@@ -4,16 +4,30 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import AlumnosPage from "@/pages/AlumnosPage";
 import CobranzaPage from "@/pages/CobranzaPage";
 import TiendaPage from "@/pages/TiendaPage";
+import ConfiguracionPage from "@/pages/ConfiguracionPage";
+import SedesPage from "@/pages/SedesPage";
+import DeportesPage from "@/pages/DeportesPage";
+import CategoriasPage from "@/pages/CategoriasPage";
+import EgresosPage from "@/pages/EgresosPage";
+import ReportesPage from "@/pages/ReportesPage";
+import DashboardPage from "@/pages/DashboardPage";
+
 function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/sedes" element={<ProtectedRoute><SedesPage /></ProtectedRoute>} />
+      <Route path="/deportes" element={<ProtectedRoute><DeportesPage /></ProtectedRoute>} />
+      <Route path="/categorias" element={<ProtectedRoute><CategoriasPage /></ProtectedRoute>} />
+      <Route path="/egresos" element={<ProtectedRoute><EgresosPage /></ProtectedRoute>} />
+      <Route path="/reportes" element={<ProtectedRoute><ReportesPage /></ProtectedRoute>} />
+      
 
       <Route
         path="/"
         element={
           <ProtectedRoute>
-            <PanelTemporal />
+            <DashboardPage />
           </ProtectedRoute>
         }
       />
@@ -38,6 +52,14 @@ function App() {
         element={
           <ProtectedRoute>
             <TiendaPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/configuracion"
+        element={
+          <ProtectedRoute>
+            <ConfiguracionPage />
           </ProtectedRoute>
         }
       />

@@ -4,3 +4,8 @@ export interface Sede {
     direccion: string | null;
     telefono: string | null;
   }
+  export interface SedeRequest {
+    nombre: string;
+    direccion: string | null;
+    telefono: string | null;
+  }

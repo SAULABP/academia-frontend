@@ -8,6 +8,13 @@ import { Plus, Pencil } from "lucide-react";
 import AlumnoFormDialog from "@/components/AlumnoFormDialog";
 import CredencialDialog from "@/components/CredencialDialog";
 import { CreditCard } from "lucide-react";
+import { deporteService } from "@/services/deporteService";
+import { categoriaService } from "@/services/categoriaService";
+import type { Deporte } from "@/types/deporte";
+import type { Categoria } from "@/types/categoria";
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -26,10 +33,29 @@ export default function AlumnosPage() {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [alumnoEditar, setAlumnoEditar] = useState<Alumno | null>(null);
   const [alumnoCredencial, setAlumnoCredencial] = useState<Alumno | null>(null);
+  const [deportes, setDeportes] = useState<Deporte[]>([]);
+  const [categoriasDeporte, setCategoriasDeporte] = useState<Categoria[]>([]);
+  const [deporteFiltro, setDeporteFiltro] = useState<string>("TODOS");
+  const [categoriaFiltro, setCategoriaFiltro] = useState<string>("TODAS");
 
   useEffect(() => {
     cargarAlumnos();
+    deporteService.listar().then(setDeportes).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (deporteFiltro !== "TODOS") {
+      categoriaService.listar().then((cats) => {
+        // filtrar solo las categorías del deporte elegido
+        setCategoriasDeporte(
+          cats.filter((c) => String(c.deporte.id) === deporteFiltro)
+        );
+      });
+    } else {
+      setCategoriasDeporte([]);
+    }
+    setCategoriaFiltro("TODAS"); // resetear categoría al cambiar deporte
+  }, [deporteFiltro]);
 
   const cargarAlumnos = async () => {
     try {
@@ -55,11 +81,24 @@ export default function AlumnosPage() {
 
   const alumnosFiltrados = alumnos.filter((a) => {
     const texto = busqueda.toLowerCase();
-    return (
+    const coincideTexto =
       a.nombres.toLowerCase().includes(texto) ||
       a.apellidos.toLowerCase().includes(texto) ||
-      a.dni.includes(texto)
-    );
+      a.dni.includes(texto);
+
+    // Filtro por categoría específica
+    const coincideCategoria =
+      categoriaFiltro === "TODAS" ||
+      a.categorias.some((c) => String(c.id) === categoriaFiltro);
+
+    // Filtro por deporte: el alumno tiene alguna categoría de ese deporte
+    const coincideDeporte =
+      deporteFiltro === "TODOS" ||
+      a.categorias.some((c) =>
+        categoriasDeporte.some((cd) => cd.id === c.id)
+      );
+
+    return coincideTexto && coincideCategoria && coincideDeporte;
   });
 
   return (
@@ -77,12 +116,40 @@ export default function AlumnosPage() {
         </Button>
       </div>
 
-      <Input
-        placeholder="Buscar por nombre, apellido o DNI..."
-        value={busqueda}
-        onChange={(e) => setBusqueda(e.target.value)}
-        className="max-w-sm"
-      />
+      <div className="flex gap-2 flex-wrap items-center">
+        <Input
+          placeholder="Buscar por nombre, apellido o DNI..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          className="max-w-sm"
+        />
+
+        <Select value={deporteFiltro} onValueChange={setDeporteFiltro}>
+          <SelectTrigger className="w-44">
+            <SelectValue placeholder="Deporte" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="TODOS">Todos los deportes</SelectItem>
+            {deportes.map((d) => (
+              <SelectItem key={d.id} value={String(d.id)}>{d.nombre}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {deporteFiltro !== "TODOS" && (
+          <Select value={categoriaFiltro} onValueChange={setCategoriaFiltro}>
+            <SelectTrigger className="w-44">
+              <SelectValue placeholder="Categoría" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="TODAS">Todas las categorías</SelectItem>
+              {categoriasDeporte.map((c) => (
+                <SelectItem key={c.id} value={String(c.id)}>{c.nombre}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </div>
 
       {cargando && <p className="text-muted-foreground">Cargando alumnos...</p>}
       {error && <p className="text-destructive">{error}</p>}

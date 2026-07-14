@@ -12,3 +12,11 @@ export interface Categoria {
       nombre: string;
     };
   }
+
+  export interface CategoriaRequest {
+    nombre: string;
+    edadMinima: number | null;
+    edadMaxima: number | null;
+    deporte: { id: number };
+    sede: { id: number };
+  }
