@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Trash2 } from "lucide-react";
 
 export default function AlumnosPage() {
   const [alumnos, setAlumnos] = useState<Alumno[]>([]);
@@ -77,6 +78,19 @@ export default function AlumnosPage() {
   const abrirEditar = (alumno: Alumno) => {
     setAlumnoEditar(alumno);
     setModalAbierto(true);
+  };
+
+  const eliminarAlumno = async (alumno: Alumno) => {
+    if (!confirm(`¿Eliminar a ${alumno.nombres} ${alumno.apellidos}? Esta acción no se puede deshacer.`)) return;
+    try {
+      await alumnoService.eliminar(alumno.id);
+      cargarAlumnos();
+    } catch (err: any) {
+      alert(
+        err.response?.data?.mensaje ||
+        "No se pudo eliminar. El alumno puede tener cuotas o inscripciones asociadas."
+      );
+    }
   };
 
   const alumnosFiltrados = alumnos.filter((a) => {
@@ -197,17 +211,6 @@ export default function AlumnosPage() {
                       S/ {alumno.cuotaMensual.toFixed(2)}
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => abrirEditar(alumno)}
-                        className="gap-1"
-                      >
-                        <Pencil size={14} />
-                        Editar
-                      </Button>
-                    </TableCell>
-                    <TableCell className="text-right">
                       <div className="flex gap-1 justify-end">
                         <Button
                           variant="ghost"
@@ -226,6 +229,15 @@ export default function AlumnosPage() {
                         >
                           <CreditCard size={14} />
                           Carné
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => eliminarAlumno(alumno)}
+                          className="gap-1 text-destructive"
+                        >
+                          <Trash2 size={14} />
+                          Eliminar
                         </Button>
                       </div>
                     </TableCell>

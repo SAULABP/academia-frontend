@@ -17,6 +17,7 @@ export interface CategoriaResumen {
     sedeId: number;
     sedeNombre: string;
     categorias: CategoriaResumen[];
+    fechaInicio: string | null;
   }
 
   export interface AlumnoRequest {
@@ -30,4 +31,5 @@ export interface CategoriaResumen {
     apoderadoTelefono: string | null;
     sedeId: number;
     categoriaIds: number[];
+    fechaInicio: string | null;
   }

@@ -29,6 +29,9 @@ export const alumnoService = {
     const response = await apiClient.put<Alumno>(`/alumnos/${id}`, datos);
     return response.data;
   },
+  eliminar: async (id: number): Promise<void> => {
+    await apiClient.delete(`/alumnos/${id}`);
+  },
 
   subirFoto: async (id: number, archivo: File): Promise<Alumno> => {
     const formData = new FormData();

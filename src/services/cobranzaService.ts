@@ -28,14 +28,11 @@ export const cobranzaService = {
     return response.data;
   },
 
-  generarMasivo: async (
-    periodo: string,
-    fechaVencimiento: string
-  ): Promise<Cuota[]> => {
+  generarMasivo: async (periodo: string): Promise<Cuota[]> => {
     const response = await apiClient.post<Cuota[]>(
       "/cuotas/generar-masivo",
       null,
-      { params: { periodo, fechaVencimiento } }
+      { params: { periodo } }
     );
     return response.data;
   },

@@ -42,6 +42,7 @@ const formVacio: AlumnoRequest = {
   apoderadoTelefono: null,
   sedeId: 0,
   categoriaIds: [],
+  fechaInicio: null,  
 };
 
 export default function AlumnoFormDialog({
@@ -62,14 +63,20 @@ export default function AlumnoFormDialog({
   // Cargar sedes al abrir
   useEffect(() => {
     if (abierto) {
-      sedeService.listar().then(setSedes).catch(() => {});
+      sedeService
+        .listar()
+        .then(setSedes)
+        .catch(() => {});
     }
   }, [abierto]);
 
   // Cargar categorías cuando se elige una sede
   useEffect(() => {
     if (form.sedeId) {
-      categoriaService.listar(form.sedeId).then(setCategorias).catch(() => {});
+      categoriaService
+        .listar(form.sedeId)
+        .then(setCategorias)
+        .catch(() => {});
     } else {
       setCategorias([]);
     }
@@ -89,6 +96,7 @@ export default function AlumnoFormDialog({
         apoderadoTelefono: alumnoEditar.apoderadoTelefono,
         sedeId: alumnoEditar.sedeId,
         categoriaIds: alumnoEditar.categorias.map((c) => c.id),
+        fechaInicio: alumnoEditar.fechaInicio,
       });
     } else {
       setForm(formVacio);
@@ -138,7 +146,9 @@ export default function AlumnoFormDialog({
     <Dialog open={abierto} onOpenChange={onCerrar}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{esEdicion ? "Editar alumno" : "Nuevo alumno"}</DialogTitle>
+          <DialogTitle>
+            {esEdicion ? "Editar alumno" : "Nuevo alumno"}
+          </DialogTitle>
         </DialogHeader>
 
         <div className="grid grid-cols-2 gap-4 py-4">
@@ -161,7 +171,6 @@ export default function AlumnoFormDialog({
             <Input
               value={form.dni}
               onChange={(e) => actualizarCampo("dni", e.target.value)}
-              disabled={esEdicion}
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -170,7 +179,10 @@ export default function AlumnoFormDialog({
               type="number"
               value={form.edad ?? ""}
               onChange={(e) =>
-                actualizarCampo("edad", e.target.value ? Number(e.target.value) : null)
+                actualizarCampo(
+                  "edad",
+                  e.target.value ? Number(e.target.value) : null
+                )
               }
             />
           </div>
@@ -178,7 +190,9 @@ export default function AlumnoFormDialog({
             <Label>Teléfono</Label>
             <Input
               value={form.telefono ?? ""}
-              onChange={(e) => actualizarCampo("telefono", e.target.value || null)}
+              onChange={(e) =>
+                actualizarCampo("telefono", e.target.value || null)
+              }
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -186,14 +200,26 @@ export default function AlumnoFormDialog({
             <Input
               type="number"
               value={form.cuotaMensual}
-              onChange={(e) => actualizarCampo("cuotaMensual", Number(e.target.value))}
+              onChange={(e) =>
+                actualizarCampo("cuotaMensual", Number(e.target.value))
+              }
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label>Fecha de inicio</Label>
+            <Input
+              type="date"
+              value={form.fechaInicio ?? ""}
+              onChange={(e) => actualizarCampo("fechaInicio", e.target.value || null)}
             />
           </div>
           <div className="flex flex-col gap-2">
             <Label>Apoderado</Label>
             <Input
               value={form.apoderadoNombre ?? ""}
-              onChange={(e) => actualizarCampo("apoderadoNombre", e.target.value || null)}
+              onChange={(e) =>
+                actualizarCampo("apoderadoNombre", e.target.value || null)
+              }
             />
           </div>
           <div className="flex flex-col gap-2">

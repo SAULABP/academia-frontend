@@ -23,7 +23,6 @@ export default function GenerarCuotasDialog({
   onGenerado,
 }: Props) {
   const [periodo, setPeriodo] = useState("");
-  const [fechaVencimiento, setFechaVencimiento] = useState("");
   const [error, setError] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [procesando, setProcesando] = useState(false);
@@ -32,17 +31,14 @@ export default function GenerarCuotasDialog({
     setError("");
     setMensaje("");
 
-    if (!periodo || !fechaVencimiento) {
-      setError("Completa el periodo y la fecha de vencimiento.");
+    if (!periodo) {
+      setError("Selecciona el periodo.");
       return;
     }
 
     setProcesando(true);
     try {
-      const creadas = await cobranzaService.generarMasivo(
-        periodo,
-        fechaVencimiento
-      );
+      const creadas = await cobranzaService.generarMasivo(periodo);
       setMensaje(`Se generaron ${creadas.length} cuota(s) nueva(s).`);
       onGenerado();
     } catch (err: any) {
@@ -61,27 +57,19 @@ export default function GenerarCuotasDialog({
 
         <div className="flex flex-col gap-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Genera una cuota para todos los alumnos con su cuota mensual. No
-            duplica las que ya existan.
+          Genera una cuota del mes para cada alumno con inscripción activa.
+            El vencimiento se calcula según la fecha de inicio de cada alumno.
           </p>
 
           <div className="flex flex-col gap-2">
-            <Label>Periodo (formato: 2026-07)</Label>
+            <Label>Periodo</Label>
             <Input
-              placeholder="2026-07"
+              type="month"
               value={periodo}
               onChange={(e) => setPeriodo(e.target.value)}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <Label>Fecha de vencimiento</Label>
-            <Input
-              type="date"
-              value={fechaVencimiento}
-              onChange={(e) => setFechaVencimiento(e.target.value)}
-            />
-          </div>
 
           {error && <p className="text-sm text-destructive">{error}</p>}
           {mensaje && <p className="text-sm text-green-600">{mensaje}</p>}
