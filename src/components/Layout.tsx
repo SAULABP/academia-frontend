@@ -13,24 +13,11 @@ import {
   Trophy,
   Layers,
   TrendingDown,
-  BarChart3,   // <-- agregar
+  BarChart3,
+  UserCog,
 } from "lucide-react";
 import { useTema } from "@/context/TemaContext";
 import { Sun, Moon } from "lucide-react";
-
-const menuItems = [
-  { path: "/", label: "Panel", icon: LayoutDashboard },
-  { path: "/alumnos", label: "Alumnos", icon: Users },
-  { path: "/sedes", label: "Sedes", icon: MapPin }, 
-  { path: "/deportes", label: "Deportes", icon: Trophy },
-  { path: "/categorias", label: "Categorías", icon: Layers },
-  { path: "/cobranza", label: "Cobranza", icon: Wallet },
-  { path: "/tienda", label: "Tienda", icon: ShoppingCart },
-  { path: "/egresos", label: "Egresos", icon: TrendingDown },
-  { path: "/reportes", label: "Reportes", icon: BarChart3 },
-  
-  
-];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
@@ -39,8 +26,29 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const { config } = useConfiguracion();
   const API_URL = import.meta.env.VITE_API_URL;
   const { tema, alternar } = useTema();
-  
-  
+
+  const esAdmin = usuario?.rol === "ADMIN";
+
+  // Ítems para todos
+  const menuComun = [
+    { path: "/alumnos", label: "Alumnos", icon: Users },
+    { path: "/cobranza", label: "Cobranza", icon: Wallet },
+    { path: "/tienda", label: "Tienda", icon: ShoppingCart },
+  ];
+
+  // Ítems solo para admin
+  const menuAdmin = [
+    { path: "/", label: "Panel", icon: LayoutDashboard },
+    { path: "/sedes", label: "Sedes", icon: MapPin },
+    { path: "/deportes", label: "Deportes", icon: Trophy },
+    { path: "/categorias", label: "Categorías", icon: Layers },
+    { path: "/egresos", label: "Egresos", icon: TrendingDown },
+    { path: "/reportes", label: "Reportes", icon: BarChart3 },
+    { path: "/usuarios", label: "Usuarios", icon: UserCog },
+  ];
+
+  // El menú final según el rol
+  const menuItems = esAdmin ? [...menuAdmin, ...menuComun] : menuComun;
 
   const handleLogout = () => {
     logout();
@@ -117,7 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </button>
 
         <div className="p-3 border-t flex flex-col gap-1">
-          <Link
+          {esAdmin &&<Link
             to="/configuracion"
             className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
               location.pathname === "/configuracion"
@@ -127,7 +135,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           >
             <Settings size={18} />
             Configuración
-          </Link>
+          </Link>}
           <Button
             variant="ghost"
             className="w-full justify-start gap-3 text-muted-foreground"

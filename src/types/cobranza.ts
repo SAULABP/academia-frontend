@@ -17,6 +17,9 @@ export interface Cuota {
   estado: EstadoCuota;
   alumnoId: number;
   alumnoNombreCompleto: string;
+  tipo: TipoCuota;
+  apoderadoNombre: string | null;
+  apoderadoTelefono: string | null;
 }
 
 export interface PagoRequest {
@@ -24,3 +27,5 @@ export interface PagoRequest {
   monto: number;
   metodoPago: MetodoPago;
 }
+
+export type TipoCuota = "MENSUALIDAD" | "MATRICULA";

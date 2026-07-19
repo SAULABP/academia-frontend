@@ -16,7 +16,9 @@ import {
 } from "@/components/ui/table";
 import { alumnoService } from "@/services/alumnoService";
 import type { Alumno } from "@/types/alumno";
-
+import { abrirWhatsApp } from "@/lib/whatsapp";
+import { useConfiguracion } from "@/context/ConfiguracionContext";
+import IconoWhatsApp from "@/components/IconoWhatsApp";
 
 // Colores de badge según el estado
 const estadoBadge: Record<EstadoCuota, { label: string; clase: string }> = {
@@ -25,6 +27,7 @@ const estadoBadge: Record<EstadoCuota, { label: string; clase: string }> = {
   PAGADA: { label: "Pagada", clase: "bg-green-100 text-green-800 border-green-200" },
   VENCIDA: { label: "Vencida", clase: "bg-red-100 text-red-800 border-red-200" },
 };
+
 
 export default function CobranzaPage() {
   const [cuotas, setCuotas] = useState<Cuota[]>([]);
@@ -35,6 +38,7 @@ export default function CobranzaPage() {
   const [modalGenerar, setModalGenerar] = useState(false);
   const [alumnos, setAlumnos] = useState<Alumno[]>([]);
   const [alumnoFiltro, setAlumnoFiltro] = useState<string>("TODOS");
+  const { config } = useConfiguracion();
 
   useEffect(() => {
     cargarCuotas();
@@ -62,6 +66,17 @@ export default function CobranzaPage() {
       cargarCuotas(Number(valor));
     }
   };
+  const recordarDeuda = (cuota: Cuota) => {
+    const mensaje =
+      `Estimado/a apoderado/a de ${cuota.alumnoNombreCompleto}, ` +
+      `le recordamos que tiene un saldo pendiente de S/ ${cuota.saldoPendiente.toFixed(2)} ` +
+      `por la cuota de ${cuota.periodo}` +
+      (cuota.estado === "VENCIDA" ? " (vencida)" : "") +
+      `. Agradecemos su pronto pago. — ${config?.nombreClub || "Academia"}`;
+
+    abrirWhatsApp(cuota.apoderadoTelefono, mensaje);
+  };
+  
 
   const cuotasFiltradas =
     filtroEstado === "TODAS"
@@ -165,6 +180,17 @@ export default function CobranzaPage() {
                           Cobrar
                         </Button>
                       )}
+                      {cuota.estado !== "PAGADA" && (
+                        <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => recordarDeuda(cuota)}
+                        className="gap-1 text-green-600"
+                      >
+                        <IconoWhatsApp size={14} />
+                        Recordar
+                      </Button>
+                    )}
                     </TableCell>
                   </TableRow>
                 ))

@@ -32,4 +32,5 @@ export interface CategoriaResumen {
     sedeId: number;
     categoriaIds: number[];
     fechaInicio: string | null;
+    montoMatricula: number | null;
   }

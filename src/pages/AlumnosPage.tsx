@@ -12,6 +12,8 @@ import { deporteService } from "@/services/deporteService";
 import { categoriaService } from "@/services/categoriaService";
 import type { Deporte } from "@/types/deporte";
 import type { Categoria } from "@/types/categoria";
+import HistorialAlumnoDialog from "@/components/HistorialAlumnoDialog";
+import { Receipt } from "lucide-react";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
@@ -38,6 +40,7 @@ export default function AlumnosPage() {
   const [categoriasDeporte, setCategoriasDeporte] = useState<Categoria[]>([]);
   const [deporteFiltro, setDeporteFiltro] = useState<string>("TODOS");
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>("TODAS");
+  const [alumnoHistorial, setAlumnoHistorial] = useState<Alumno | null>(null);  
 
   useEffect(() => {
     cargarAlumnos();
@@ -239,6 +242,15 @@ export default function AlumnosPage() {
                           <Trash2 size={14} />
                           Eliminar
                         </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setAlumnoHistorial(alumno)}
+                          className="gap-1"
+                        >
+                          <Receipt size={14} />
+                          Historial
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -258,6 +270,10 @@ export default function AlumnosPage() {
       <CredencialDialog
         alumno={alumnoCredencial}
         onCerrar={() => setAlumnoCredencial(null)}
+      />
+      <HistorialAlumnoDialog
+        alumno={alumnoHistorial}
+        onCerrar={() => setAlumnoHistorial(null)}
       />
     </div>
   );

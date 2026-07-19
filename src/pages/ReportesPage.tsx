@@ -99,17 +99,25 @@ export default function ReportesPage() {
             </div>
           </div>
 
-          {/* Desglose de ingresos */}
-          <div className="border rounded-lg p-5 bg-background">
+{/* Desglose de ingresos */}
+<div className="border rounded-lg p-5 bg-background">
             <h2 className="font-semibold mb-3">Desglose de ingresos</h2>
             <div className="flex flex-col gap-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Cuotas cobradas</span>
-                <span className="font-medium">S/ {reporte.ingresosCuotas.toFixed(2)}</span>
+                <span className="text-muted-foreground">Mensualidades</span>
+                <span className="font-medium">S/ {reporte.ingresosMensualidad.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Matrículas</span>
+                <span className="font-medium">S/ {reporte.ingresosMatricula.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Ventas de tienda</span>
                 <span className="font-medium">S/ {reporte.ingresosVentas.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between border-t pt-2 mt-1">
+                <span className="font-medium">Total ingresos</span>
+                <span className="font-bold">S/ {reporte.totalIngresos.toFixed(2)}</span>
               </div>
             </div>
           </div>

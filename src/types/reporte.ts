@@ -7,7 +7,8 @@ export interface EgresoPorCategoria {
 
 export interface ReporteResumen {
   periodo: string;
-  ingresosCuotas: number;
+  ingresosMensualidad: number;
+  ingresosMatricula: number;
   ingresosVentas: number;
   totalIngresos: number;
   totalEgresos: number;

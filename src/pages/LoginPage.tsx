@@ -25,7 +25,8 @@ export default function LoginPage() {
     setCargando(true);
     try {
       await login(username, password);
-      navigate("/");
+      const rol = localStorage.getItem("rol");
+      navigate(rol === "ADMIN" ? "/" : "/cobranza");
     } catch (err: any) {
       setError(
         err.response?.data?.mensaje || "Credenciales incorrectas. Intenta de nuevo."

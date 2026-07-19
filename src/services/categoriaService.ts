@@ -1,5 +1,7 @@
 import apiClient from "@/lib/apiClient";
-import type { Categoria, CategoriaRequest } from "@/types/categoria";
+import type { Categoria, CategoriaRequest, CategoriaConConteo, AlumnoInscrito } from "@/types/categoria";
+
+
 
 export const categoriaService = {
   listar: async (sedeId?: number): Promise<Categoria[]> => {
@@ -17,5 +19,20 @@ export const categoriaService = {
   },
   eliminar: async (id: number): Promise<void> => {
     await apiClient.delete(`/categorias/${id}`);
+  },
+  listarConConteo: async (): Promise<CategoriaConConteo[]> => {
+    const response = await apiClient.get<CategoriaConConteo[]>("/categorias/con-conteo");
+    return response.data;
+  },
+
+  listarInscritos: async (categoriaId: number): Promise<AlumnoInscrito[]> => {
+    const response = await apiClient.get<AlumnoInscrito[]>(
+      `/inscripciones/categoria/${categoriaId}/inscritos`
+    );
+    return response.data;
+  },
+
+  desactivarInscripcion: async (inscripcionId: number): Promise<void> => {
+    await apiClient.put(`/inscripciones/${inscripcionId}/desactivar`);
   },
 };

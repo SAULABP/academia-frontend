@@ -43,6 +43,7 @@ const formVacio: AlumnoRequest = {
   sedeId: 0,
   categoriaIds: [],
   fechaInicio: null,  
+  montoMatricula: null,
 };
 
 export default function AlumnoFormDialog({
@@ -97,6 +98,7 @@ export default function AlumnoFormDialog({
         sedeId: alumnoEditar.sedeId,
         categoriaIds: alumnoEditar.categorias.map((c) => c.id),
         fechaInicio: alumnoEditar.fechaInicio,
+        montoMatricula: null,
       });
     } else {
       setForm(formVacio);
@@ -205,6 +207,22 @@ export default function AlumnoFormDialog({
               }
             />
           </div>
+          {!esEdicion && (
+            <div className="flex flex-col gap-2">
+              <Label>Matrícula (opcional)</Label>
+              <Input
+                type="number"
+                value={form.montoMatricula ?? ""}
+                onChange={(e) =>
+                  actualizarCampo("montoMatricula", e.target.value ? Number(e.target.value) : null)
+                }
+                placeholder="0.00"
+              />
+              <p className="text-xs text-muted-foreground">
+                Deja vacío o en 0 si no cobras matrícula.
+              </p>
+            </div>
+          )}
           <div className="flex flex-col gap-2">
             <Label>Fecha de inicio</Label>
             <Input

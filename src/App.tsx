@@ -11,26 +11,81 @@ import CategoriasPage from "@/pages/CategoriasPage";
 import EgresosPage from "@/pages/EgresosPage";
 import ReportesPage from "@/pages/ReportesPage";
 import DashboardPage from "@/pages/DashboardPage";
+import UsuariosPage from "@/pages/UsuariosPage";
 
 function App() {
   return (
     <Routes>
+      {/* Público */}
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/sedes" element={<ProtectedRoute><SedesPage /></ProtectedRoute>} />
-      <Route path="/deportes" element={<ProtectedRoute><DeportesPage /></ProtectedRoute>} />
-      <Route path="/categorias" element={<ProtectedRoute><CategoriasPage /></ProtectedRoute>} />
-      <Route path="/egresos" element={<ProtectedRoute><EgresosPage /></ProtectedRoute>} />
-      <Route path="/reportes" element={<ProtectedRoute><ReportesPage /></ProtectedRoute>} />
-      
 
+      {/* Solo ADMIN */}
       <Route
         path="/"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute soloAdmin>
             <DashboardPage />
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/sedes"
+        element={
+          <ProtectedRoute soloAdmin>
+            <SedesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/deportes"
+        element={
+          <ProtectedRoute soloAdmin>
+            <DeportesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/categorias"
+        element={
+          <ProtectedRoute soloAdmin>
+            <CategoriasPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/egresos"
+        element={
+          <ProtectedRoute soloAdmin>
+            <EgresosPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/reportes"
+        element={
+          <ProtectedRoute soloAdmin>
+            <ReportesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/usuarios"
+        element={
+          <ProtectedRoute soloAdmin>
+            <UsuariosPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/configuracion"
+        element={
+          <ProtectedRoute soloAdmin>
+            <ConfiguracionPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Ambos roles (admin y cajero) */}
       <Route
         path="/alumnos"
         element={
@@ -55,26 +110,7 @@ function App() {
           </ProtectedRoute>
         }
       />
-      <Route
-        path="/configuracion"
-        element={
-          <ProtectedRoute>
-            <ConfiguracionPage />
-          </ProtectedRoute>
-        }
-      />
     </Routes>
-  );
-}
-
-function PanelTemporal() {
-  return (
-    <div>
-      <h1 className="text-3xl font-bold tracking-tight">Panel</h1>
-      <p className="text-muted-foreground mt-1">
-        Bienvenido al sistema de la academia.
-      </p>
-    </div>
   );
 }
 
