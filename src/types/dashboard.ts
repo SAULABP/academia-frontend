@@ -8,4 +8,9 @@ export interface Dashboard {
   egresosMes: number;
   balanceMes: number;
   cuotasPorVencer: Cuota[];
+  alumnosPorSede: AlumnosPorSede[];
+}
+export interface AlumnosPorSede {
+  sedeNombre: string;
+  cantidad: number;
 }

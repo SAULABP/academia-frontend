@@ -135,7 +135,7 @@ export default function PagoDialog({ cuota, onCerrar, onPagado }: Props) {
     };
 
     const logoBase64 = config?.logoUrl
-      ? await aBase64(`${import.meta.env.VITE_API_URL}/configuracion/logo/${config.logoUrl}`)
+      ? await aBase64(config.logoUrl)
       : "";
 
     const ventana = window.open("", "_blank", "width=400,height=600");

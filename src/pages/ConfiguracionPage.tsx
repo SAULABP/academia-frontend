@@ -69,7 +69,7 @@ export default function ConfiguracionPage() {
       <div className="flex items-center gap-4 p-4 border rounded-lg bg-background">
         {config?.logoUrl ? (
           <img
-            src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+            src={config.logoUrl}
             alt="Logo"
             className="h-20 w-20 object-contain"
           />

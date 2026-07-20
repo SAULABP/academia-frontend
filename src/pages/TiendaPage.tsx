@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/table";
 
 const metodos: MetodoPago[] = ["EFECTIVO", "YAPE", "PLIN", "TRANSFERENCIA", "TARJETA"];
-const API_URL = import.meta.env.VITE_API_URL;
+
 
 export default function TiendaPage() {
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -208,7 +208,7 @@ export default function TiendaPage() {
                   <div className="h-48 bg-muted flex items-center justify-center overflow-hidden shrink-0">
                     {producto.imagenUrl ? (
                       <img
-                        src={`${API_URL}/productos/imagen/${producto.imagenUrl}`}
+                        src={producto.imagenUrl}
                         alt={producto.nombre}
                         className="w-full h-full object-cover"
                       />

@@ -29,7 +29,7 @@ const paleta = [
 export default function CredencialDialog({ alumno, onCerrar }: Props) {
   const [color, setColor] = useState(paleta[0].valor);
   const { config } = useConfiguracion();
-  const API_URL = import.meta.env.VITE_API_URL;
+
 
   useEffect(() => {
     if (alumno) setColor(paleta[0].valor);
@@ -57,12 +57,11 @@ export default function CredencialDialog({ alumno, onCerrar }: Props) {
 
     // Convertir logo y foto a base64
     const logoBase64 = config?.logoUrl
-      ? await aBase64(`${API_URL}/configuracion/logo/${config.logoUrl}`)
-      : "";
-    const fotoBase64 = alumno.fotoUrl
-      ? await aBase64(`${API_URL}/alumnos/foto/${alumno.fotoUrl}`)
-      : "";
-
+    ? await aBase64(config.logoUrl)
+    : "";
+  const fotoBase64 = alumno.fotoUrl
+    ? await aBase64(alumno.fotoUrl)
+    : "";
     // Generar el HTML de un carné
     const carneHTML = (categoriaNombre: string) => `
       <div style="width:420px;border:1px solid #ccc;border-radius:12px;overflow:hidden;font-family:system-ui;margin:0 auto 20px auto;">

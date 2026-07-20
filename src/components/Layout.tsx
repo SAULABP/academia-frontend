@@ -24,7 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
   const { config } = useConfiguracion();
-  const API_URL = import.meta.env.VITE_API_URL;
+
   const { tema, alternar } = useTema();
 
   const esAdmin = usuario?.rol === "ADMIN";
@@ -63,7 +63,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="p-6 border-b flex flex-col items-center gap-2">
           {config?.logoUrl ? (
             <img
-              src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+              src={config.logoUrl}
               alt="Logo"
               className="h-16 w-16 object-contain"
             />

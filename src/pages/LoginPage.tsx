@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Shield } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL;
+
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -42,7 +42,7 @@ export default function LoginPage() {
       <div className="hidden md:flex md:w-1/2 bg-primary flex-col items-center justify-center gap-6 text-primary-foreground p-8">
         {config?.logoUrl ? (
           <img
-            src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+            src={config.logoUrl}
             alt="Logo"
             className="h-32 w-32 object-contain drop-shadow-lg"
           />
@@ -68,7 +68,7 @@ export default function LoginPage() {
           <div className="md:hidden flex flex-col items-center gap-2">
             {config?.logoUrl && (
               <img
-                src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+                src={config.logoUrl}
                 alt="Logo"
                 className="h-20 w-20 object-contain"
               />

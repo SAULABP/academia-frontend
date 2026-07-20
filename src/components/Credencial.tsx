@@ -7,7 +7,7 @@ interface Props {
   color: string; // color de acento elegido
 }
 
-const API_URL = import.meta.env.VITE_API_URL;
+
 
 export default function Credencial({ alumno, categoriaNombre, color }: Props) {
   const { config } = useConfiguracion();
@@ -24,7 +24,7 @@ export default function Credencial({ alumno, categoriaNombre, color }: Props) {
       >
         {config?.logoUrl && (
           <img
-            src={`${API_URL}/configuracion/logo/${config.logoUrl}`}
+            src={config.logoUrl}
             alt="Logo"
             className="h-12 w-12 object-contain"
           />
@@ -42,7 +42,7 @@ export default function Credencial({ alumno, categoriaNombre, color }: Props) {
         <div className="shrink-0">
           {alumno.fotoUrl ? (
             <img
-              src={`${API_URL}/alumnos/foto/${alumno.fotoUrl}`}
+              src={alumno.fotoUrl}
               alt={alumno.nombres}
               className="w-24 h-28 object-cover rounded-md border"
             />
