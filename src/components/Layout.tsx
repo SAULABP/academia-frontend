@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,8 @@ import {
   TrendingDown,
   BarChart3,
   UserCog,
+  Menu,
+  X,
 } from "lucide-react";
 import { useTema } from "@/context/TemaContext";
 import { Sun, Moon } from "lucide-react";
@@ -24,19 +27,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
   const { config } = useConfiguracion();
-
   const { tema, alternar } = useTema();
+
+  const [sidebarAbierto, setSidebarAbierto] = useState(false);
 
   const esAdmin = usuario?.rol === "ADMIN";
 
-  // Ítems para todos
   const menuComun = [
     { path: "/alumnos", label: "Alumnos", icon: Users },
     { path: "/cobranza", label: "Cobranza", icon: Wallet },
     { path: "/tienda", label: "Tienda", icon: ShoppingCart },
   ];
 
-  // Ítems solo para admin
   const menuAdmin = [
     { path: "/", label: "Panel", icon: LayoutDashboard },
     { path: "/sedes", label: "Sedes", icon: MapPin },
@@ -47,7 +49,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { path: "/usuarios", label: "Usuarios", icon: UserCog },
   ];
 
-  // El menú final según el rol
   const menuItems = esAdmin ? [...menuAdmin, ...menuComun] : menuComun;
 
   const handleLogout = () => {
@@ -55,11 +56,34 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     navigate("/login");
   };
 
+  // Al navegar en móvil, cerrar el sidebar
+  const irA = () => setSidebarAbierto(false);
+
   return (
     <div className="min-h-screen flex bg-muted/30">
+      {/* Overlay oscuro en móvil cuando el sidebar está abierto */}
+      {sidebarAbierto && (
+        <div
+          className="fixed inset-0 bg-black/50 z-30 lg:hidden"
+          onClick={() => setSidebarAbierto(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col">
-        <div className="p-6 border-b">
+      <aside
+        className={`w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col
+          fixed inset-y-0 left-0 z-40 transition-transform duration-300
+          lg:static lg:translate-x-0
+          ${sidebarAbierto ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        {/* Botón cerrar (solo móvil) */}
+        <button
+          onClick={() => setSidebarAbierto(false)}
+          className="lg:hidden absolute top-4 right-4 text-sidebar-foreground/70 hover:text-sidebar-foreground"
+        >
+          <X size={22} />
+        </button>
+
         <div className="p-6 border-b flex flex-col items-center gap-2">
           {config?.logoUrl ? (
             <img
@@ -75,9 +99,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {usuario?.username} · {usuario?.rol}
           </p>
         </div>
-        </div>
 
-        <nav className="flex-1 p-3 flex flex-col gap-1">
+        <nav className="flex-1 p-3 flex flex-col gap-1 overflow-y-auto">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const activo = location.pathname === item.path;
@@ -85,6 +108,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.path}
                 to={item.path}
+                onClick={irA}
                 className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   activo
                     ? "bg-sidebar-primary text-sidebar-primary-foreground"
@@ -97,45 +121,49 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-        <button
-            onClick={alternar}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-md hover:bg-sidebar-accent transition-colors"
-          >
-            <span className="flex items-center gap-3 text-sm font-medium text-sidebar-foreground/70">
-              {tema === "claro" ? <Sun size={18} /> : <Moon size={18} />}
-              {tema === "claro" ? "Modo claro" : "Modo oscuro"}
-            </span>
-            <span
-              className={`relative w-11 h-6 rounded-full transition-colors ${
-                tema === "oscuro" ? "bg-primary" : "bg-sidebar-foreground/20"
-              }`}
-            >
-              <span
-                className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-transform flex items-center justify-center ${
-                  tema === "oscuro" ? "translate-x-5" : "translate-x-0"
-                }`}
-              >
-                {tema === "claro" ? (
-                  <Sun size={12} className="text-amber-500" />
-                ) : (
-                  <Moon size={12} className="text-slate-700" />
-                )}
-              </span>
-            </span>
-          </button>
 
-        <div className="p-3 border-t flex flex-col gap-1">
-          {esAdmin &&<Link
-            to="/configuracion"
-            className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-              location.pathname === "/configuracion"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        <button
+          onClick={alternar}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-md hover:bg-sidebar-accent transition-colors"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium text-sidebar-foreground/70">
+            {tema === "claro" ? <Sun size={18} /> : <Moon size={18} />}
+            {tema === "claro" ? "Modo claro" : "Modo oscuro"}
+          </span>
+          <span
+            className={`relative w-11 h-6 rounded-full transition-colors ${
+              tema === "oscuro" ? "bg-primary" : "bg-sidebar-foreground/20"
             }`}
           >
-            <Settings size={18} />
-            Configuración
-          </Link>}
+            <span
+              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-transform flex items-center justify-center ${
+                tema === "oscuro" ? "translate-x-5" : "translate-x-0"
+              }`}
+            >
+              {tema === "claro" ? (
+                <Sun size={12} className="text-amber-500" />
+              ) : (
+                <Moon size={12} className="text-slate-700" />
+              )}
+            </span>
+          </span>
+        </button>
+
+        <div className="p-3 border-t flex flex-col gap-1">
+          {esAdmin && (
+            <Link
+              to="/configuracion"
+              onClick={irA}
+              className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                location.pathname === "/configuracion"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Settings size={18} />
+              Configuración
+            </Link>
+          )}
           <Button
             variant="ghost"
             className="w-full justify-start gap-3 text-muted-foreground"
@@ -148,8 +176,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Contenido principal */}
-      <main className="flex-1 p-8 overflow-auto">{children}</main>
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Barra superior con hamburguesa (solo móvil) */}
+        <header className="lg:hidden flex items-center gap-3 p-4 border-b bg-background">
+          <button
+            onClick={() => setSidebarAbierto(true)}
+            className="text-foreground"
+          >
+            <Menu size={24} />
+          </button>
+          <span className="font-semibold">{config?.nombreClub || "Academia ERP"}</span>
+        </header>
+
+        <main className="flex-1 p-4 lg:p-8 overflow-auto">{children}</main>
+      </div>
     </div>
   );
 }
-
