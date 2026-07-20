@@ -130,7 +130,7 @@ export default function ReportesPage() {
                 <BarChart data={reporte.egresosPorCategoria}>
                   <XAxis dataKey="categoria" fontSize={12} />
                   <YAxis fontSize={12} />
-                  <Tooltip formatter={(v: number) => `S/ ${v.toFixed(2)}`} />
+                  <Tooltip formatter={(v) => `S/ ${Number(v).toFixed(2)}`} />
                   <Bar dataKey="total" radius={[4, 4, 0, 0]}>
                     {reporte.egresosPorCategoria.map((_, i) => (
                       <Cell key={i} fill="#dc2626" />
